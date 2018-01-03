@@ -276,7 +276,7 @@ channels| NSArray(NFChannelInfo)| 频道列表
 名称 | 类型 | 示例 | 描述
 ---|---|---|---
 channelId| NSString| | 频道ID
-channelName | NSString ||频道名称
+channelName | NSString | |频道名称
 order | NSInteger | 1 | 频道显示的顺序
 channelType | NSInteger | |频道类型，0：按类别聚合   1：按话题聚合   2：按自定义来源聚合    3：地域频道   4：自营频道
 
@@ -436,7 +436,7 @@ SDK提供多个加载新闻列表的接口，用户可根据需要传入不同�
 单个新闻摘要NFNewsInfo部分字段说明如下，完整字段请参考附录：
 
 名称 | 类型 | 描述
----|---|---|---
+---|---|---
 infoId| NSString| 新闻ID
 infoType| NSString| 新闻类型
 title | NSString | 新闻标题
@@ -547,7 +547,7 @@ if ([infoType isEqualToString:@"picset"]) {
 单个新闻数据模型NFNewsInfo部分字段说明如下：
 
 名称 | 类型 | 描述
----|---|---|---
+---|---|---
 infoId| NSString| 新闻ID
 infoType| NSString| 新闻类型：文章(article)、图集(picset)、视频(video)
 imgType | NSInteger | 缩略图模式，3：三图模式， 2：大图模式，1：缩略图模式，0：无图
@@ -716,7 +716,7 @@ NFNewsInfo数据模型只给出了文章类新闻的摘要信息，若要获取�
 新闻详情NFNewsDetail字段说明：
 
 名称 | 类型 | 描述
----|---|---|---
+---|---|---
 infoId| NSString| 新闻ID
 infoType| NSString| 新闻类型
 category| NSString| 新闻类目
@@ -743,8 +743,8 @@ NFNewsInfo数据模型只给出了图集类新闻的缩略图信息，若要获�
 
 新闻详情NFNewsDetail部分字段说明：
 
-名称 | 类型 | 示例 | 描述
----|---|---|---
+名称 | 类型 | 描述
+---|---|---
 infoId| NSString| 新闻ID
 infoType| NSString| 新闻类型
 imgs | NSArray (NFNewsDetailImage) | 图片列表
@@ -752,7 +752,7 @@ imgs | NSArray (NFNewsDetailImage) | 图片列表
 单个图片数据模型NFNewsDetailImage字段说明：
 
 名称 | 类型 | 描述
----|---|---|---
+---|---|---
 url | NSString | 缩略图url
 height | NSInteger | 缩略图高度
 width | NSInteger | 缩略图宽度
@@ -1314,7 +1314,7 @@ tops| NSArray(NFNewsInfo)| 头条列表
 其中，NFNewsInfo为
 
 名称 | 类型 | 描述
----|---|---|---
+---|---|---
 producer | NSString | 新闻提供者
 recId | NSString | 单次推荐唯一标示
 algInfo| NSString| 推荐策略及权重信息

@@ -43,6 +43,8 @@ NewsFeedsSDK提供的功能如下：
 网易有料NewsFeedsSDK 可通过手动下载，并添加到项目中集成使用。
 
 1. 将下载得到的NewsFeedsSDK.framework和NFBundle.bundle导入到工程中。
+2. 下载广点通SDK，导入到工程中，下载链接为:[广点通SDK](https://github.com/NetEaseYouliao/YLGDTMobSDK)
+3. 若使用推送功能，下载个推SDK，导入到工程中，下载链接为:[个推SDK](http://docs.getui.com/download.html)
 
     将相关包拖进工程的时候，参考下图选项
     
@@ -52,7 +54,7 @@ NewsFeedsSDK提供的功能如下：
 
     保证Build Phases -> Copy Bundle Resources中包含NFBundle.bundle
 
-2. 添加其他的依赖库
+4. 添加其他的依赖库
     
     -   AdSupport.framework
     -   CoreLocation.framework
@@ -63,15 +65,15 @@ NewsFeedsSDK提供的功能如下：
     -   StoreKit.framework
     -   SafariServices.framework
 
-3. 在 Build Settings -> Other Linker Flags 里，添加选项 -ObjC。
+5. 在 Build Settings -> Other Linker Flags 里，添加选项 -ObjC。
 
-4. 由于Appstore禁止不使用广告而采集IDFA的app上架，SDK中采集IDFA作为设备ID以达到更为精确的个性化推荐的结果。如果应用使用SDK而未集成任何广告服务，请按照以下填写Appstore中的IDFA选项：
+6. 由于Appstore禁止不使用广告而采集IDFA的app上架，SDK中采集IDFA作为设备ID以达到更为精确的个性化推荐的结果。如果应用使用SDK而未集成任何广告服务，请按照以下填写Appstore中的IDFA选项：
 
 ![image](http://images.9liuda.com/opensdk/web3.0/image/documentJoin/10.png)
 
 这里建议勾选图中所示的选项。
 
-5. 配置App Transport Security
+7. 配置App Transport Security
 
     由于NewsFeedsSDK返回的video和image的url为http的方式，为了保证能够正常播放视频及加载图片，需在info.plist中配置App Transport Security Settings，并将Allow Arbitrary Loads设为YES，具体设置参考下图：
     

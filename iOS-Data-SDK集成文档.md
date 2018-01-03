@@ -1237,6 +1237,53 @@ double progress = [self currentPlaybackTime] / [self playerItemDuration];
 
 ---
 
+### 负反馈事件
+
+从`v1.4.5`开始，SDK返回的`NFNewsInfo`数据模型新增`feedbacks`字段，用于支持用户负反馈功能，对不感兴趣或推荐不当的新闻进行反馈，从而修正用户模型，提高推荐准确性。
+- feedbacks 字段示例
+
+```objc
+"feedbacks": [
+  {
+    "name": "不感兴趣",
+    "value": "D_0"
+  },
+  {
+    "name": "内容质量差",
+    "value": "D_1"
+  },
+  {
+    "name": "看过了",
+    "value": "D_2"
+  },
+  {
+    "name": "不想看:逸动城市网",
+    "value": "S_逸动城市网"
+  }
+]
+
+```
+根据`feedbacks字段`给出的反馈项，开发人员可参考如下UI示例进行负反馈搜集，并调用`trackNewsFeedBack`进行行为上报。
+
+ ![内容反馈](http://nos.netease.com/knowledge/f7be0108-4554-4256-88ce-562070794ca6) 
+
+- 定义
+
+```objc
+/**
+ *  @method
+ *
+ *  @abstract
+ *  调用trackNewsFeedBack接口，表示内容负反馈
+ *
+ *  @param newsInfo       新闻
+ *  @param feedbackArray  负反馈内容
+ */
+- (void)trackNewsFeedBack:(NFNewsInfo *)newsInfo feedBacks:(NSArray <NFFeedBackInfo *>*)feedbackArray;
+```
+
+其中`feedbackArray`为反馈的原因。
+---
 
 ## 附录
 ### 数据模型

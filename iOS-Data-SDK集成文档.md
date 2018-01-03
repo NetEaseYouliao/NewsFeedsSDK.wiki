@@ -1378,7 +1378,7 @@ imageUrl | NSString | 广告图片URL
 - 新闻详情：NFNewsDetail
 
 名称 | 类型 | 描述
----|---|---|---
+---|---|---
 infoId| NSString| 新闻ID
 infoType| NSString| 新闻类型
 category| NSString| 新闻类目

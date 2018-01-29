@@ -47,7 +47,7 @@ NewsFeedsSDK提供的功能如下：
 3. 若使用推送功能，下载个推SDK，导入到工程中，下载链接为:[个推SDK](http://docs.getui.com/download.html)
 
     将相关包拖进工程的时候，参考下图选项
-    
+
     ![image](http://ofwsr8cl0.bkt.clouddn.com/WechatIMG81.jpeg)
 
     保证Build Phases -> Link Binary With Libraries中包含NewsFeedsSDK.framework
@@ -55,7 +55,7 @@ NewsFeedsSDK提供的功能如下：
     保证Build Phases -> Copy Bundle Resources中包含NFBundle.bundle
 
 4. 添加其他的依赖库
-    
+
     -   AdSupport.framework
     -   CoreLocation.framework
     -   UserNotifications.framework
@@ -76,7 +76,7 @@ NewsFeedsSDK提供的功能如下：
 7. 配置App Transport Security
 
     由于NewsFeedsSDK返回的video和image的url为http的方式，为了保证能够正常播放视频及加载图片，需在info.plist中配置App Transport Security Settings，并将Allow Arbitrary Loads设为YES，具体设置参考下图：
-    
+
     ![image](http://ofwsr8cl0.bkt.clouddn.com/WechatIMG70.jpeg)
 
     注意：若用户未进行该设置，为了保证图片正常展示以及视频的正常播放，需要调用setHttpsOn接口进行配置，该接口的具体使用参考下文
@@ -269,18 +269,18 @@ error为nil，channelList为网络返回数据，回调中channelList的类型�
 
 其中，频道列表NFChannels的字段说明如下：
 
-名称 | 类型 | 描述
----|---|---
-channels| NSArray(NFChannelInfo)| 频道列表
+| 名称       | 类型                     | 描述   |
+| -------- | ---------------------- | ---- |
+| channels | NSArray(NFChannelInfo) | 频道列表 |
 
 其中，单个频道NFChannelInfo的字段说明如下：
 
-名称 | 类型 | 示例 | 描述
----|---|---|---
-channelId| NSString| | 频道ID
-channelName | NSString | |频道名称
-order | NSInteger | 1 | 频道显示的顺序
-channelType | NSInteger | |频道类型，0：按类别聚合   1：按话题聚合   2：按自定义来源聚合    3：地域频道   4：自营频道
+| 名称          | 类型        | 示例   | 描述                                       |
+| ----------- | --------- | ---- | ---------------------------------------- |
+| channelId   | NSString  |      | 频道ID                                     |
+| channelName | NSString  |      | 频道名称                                     |
+| order       | NSInteger | 1    | 频道显示的顺序                                  |
+| channelType | NSInteger |      | 频道类型，0：按类别聚合   1：按话题聚合   2：按自定义来源聚合    3：地域频道   4：自营频道 |
 
 b.网络请求失败
 
@@ -340,9 +340,9 @@ SDK提供多个加载新闻列表的接口，用户可根据需要传入不同�
 - 请求参数 loadType
 
     loadType为新闻列表内容组合类型，取值0或1，默认取0。取值说明如下：
-    
+
     1：下拉刷新时，传入1，返回普通新闻、头图新闻、置顶新闻。
-    
+
     0：上拉加载更多时，传入0，只返回普通新闻。
 
 - 请求参数 num
@@ -350,35 +350,35 @@ SDK提供多个加载新闻列表的接口，用户可根据需要传入不同�
     num为期望返回的新闻列表长度，默认10条。num仅为普通新闻的条数，头图或置顶新闻不计算在内。
 
 - 接口返回NFNews
-    
+
     新闻列表数据模型（NFNews）各字段说明如下：
-    
-    字段 | 类型 | 描述
-    ---|---|---
-    infos| NFNewsInfo| 普通新闻
-    banners | NFNewsInfo |轮播图或头图新闻
-    tops | NFNewsInfo |置顶新闻
-    
+
+    | 字段      | 类型         | 描述       |
+    | ------- | ---------- | -------- |
+    | infos   | NFNewsInfo | 普通新闻     |
+    | banners | NFNewsInfo | 轮播图或头图新闻 |
+    | tops    | NFNewsInfo | 置顶新闻     |
+
     其中，单个新闻（NFNewsInfo）按类型（infoType）可分为：文章(article)、图集(picset)、视频(video)。数据模型具体字段说明，请参考附录。
-    
+
     (1) 轮播图
-    
+
     轮播图包含的新闻类型有：文章(article)、图集(picset)、广告(ad)。
-    
+
     这里要注意的是，只有在拉取广告的必要条件满足的情况下，广告才能拉取成功，返回的轮播图中才可能出现广告。
-    
+
     (2) 置顶新闻
-    
+
     置顶新闻包含的新闻类型有：文章(article)、图集(picset)、视频(video)。
-    
+
     这里要注意的是，置顶新闻不含广告(ad)。
-    
+
     (3) 普通新闻列表
-    
+
     普通新闻包含的新闻类型有：文章(article)、图集(picset)、视频(video)、广告(ad)。
-    
+
     这里要注意的是，只有在拉取广告的必要条件满足的情况下，广告才能拉取成功，返回的普通新闻列表中才可能出现广告。
-    
+
     下拉刷新时，接口返回头图新闻、置顶新闻、普通新闻，典型的Feed流展示逻辑是按照从上到下为头图新闻、置顶新闻、普通新闻的顺序，将下拉刷新的数据插入到当前Feed流头部；上拉加载更多时，接口只返回普通新闻，典型的Feed流展示逻辑是将上拉加载更多的数据追加到当前Feed流尾部。App开发人员可参考如下示例代码进行数据展示：
 
 ```objc
@@ -437,19 +437,19 @@ SDK提供多个加载新闻列表的接口，用户可根据需要传入不同�
 
 单个新闻摘要NFNewsInfo部分字段说明如下，完整字段请参考附录：
 
-名称 | 类型 | 描述
----|---|---
-infoId| NSString| 新闻ID
-infoType| NSString| 新闻类型
-title | NSString | 新闻标题
-summary | NSString | 新闻简介
-source | NSString | 新闻来源
-updateTime | NSString | 新闻更新时间
-imgType | NSInteger | 缩略图模式，3：三图模式， 2：大图模式，1：缩略图模式，0：无图
-num | NSInteger | 图集中图片数量,只有在图集情况下才会返回该字段
-thumbnails | NSArray (NFNewsImage) | 新闻缩略图
-videos | NSArray (NFNewsVideo) | 视频源信息,只有在视频情况下才会返回该字段
-ad | NFAdInfo | 广告信息
+| 名称         | 类型                    | 描述                                |
+| ---------- | --------------------- | --------------------------------- |
+| infoId     | NSString              | 新闻ID                              |
+| infoType   | NSString              | 新闻类型                              |
+| title      | NSString              | 新闻标题                              |
+| summary    | NSString              | 新闻简介                              |
+| source     | NSString              | 新闻来源                              |
+| updateTime | NSString              | 新闻更新时间                            |
+| imgType    | NSInteger             | 缩略图模式，3：三图模式， 2：大图模式，1：缩略图模式，0：无图 |
+| num        | NSInteger             | 图集中图片数量,只有在图集情况下才会返回该字段           |
+| thumbnails | NSArray (NFNewsImage) | 新闻缩略图                             |
+| videos     | NSArray (NFNewsVideo) | 视频源信息,只有在视频情况下才会返回该字段             |
+| ad         | NFAdInfo              | 广告信息                              |
 
 这里要注意的是，单个新闻摘要按照 imgType 可分为三图模式、大图模式、单图模式、无图模式。不管是哪一种imgType，具体的缩略图均存于thumbnails字段。
 
@@ -458,11 +458,11 @@ ad | NFAdInfo | 广告信息
 newsList为nil，error为包含相应错误code的实例，具体错误码和错误原因说明请参考网易有料Api Server文档。
 
 error的特殊处理： 并不是所有error都是无意义的网络请求失败，其中
-    
+​    
     error.code == 2000    表示账号过期，需联系网易有料客服进行处理
 
     error.code == 4000    表示后台管理系统删除了某个频道，App在未重新拉取更新频道列表的情况下，获取该频道下的新闻列表会返回code为4000的错
-    
+
     error.code == 4004    表示该频道下拉取不到任何的新闻列表信息，会返回code为4004的错误
 
 ### 加载相关推荐列表
@@ -548,34 +548,34 @@ if ([infoType isEqualToString:@"picset"]) {
 
 单个新闻数据模型NFNewsInfo部分字段说明如下：
 
-名称 | 类型 | 描述
----|---|---
-infoId| NSString| 新闻ID
-infoType| NSString| 新闻类型：文章(article)、图集(picset)、视频(video)
-imgType | NSInteger | 缩略图模式，3：三图模式， 2：大图模式，1：缩略图模式，0：无图
-num | NSInteger | 图集中图片数量,只有在图集情况下才会返回该字段
-thumbnails | NSArray (NFNewsImage) | 新闻缩略图
-videos | NSArray (NFNewsVideo) | 视频源信息,只有在视频情况下才会返回该字段
-ad | NFAdInfo | 广告信息
+| 名称         | 类型                    | 描述                                    |
+| ---------- | --------------------- | ------------------------------------- |
+| infoId     | NSString              | 新闻ID                                  |
+| infoType   | NSString              | 新闻类型：文章(article)、图集(picset)、视频(video) |
+| imgType    | NSInteger             | 缩略图模式，3：三图模式， 2：大图模式，1：缩略图模式，0：无图     |
+| num        | NSInteger             | 图集中图片数量,只有在图集情况下才会返回该字段               |
+| thumbnails | NSArray (NFNewsImage) | 新闻缩略图                                 |
+| videos     | NSArray (NFNewsVideo) | 视频源信息,只有在视频情况下才会返回该字段                 |
+| ad         | NFAdInfo              | 广告信息                                  |
 
 #### 1. 视频类新闻展现
 
 由NFNewsInfo数据模型可知，当 infoType 为 video 时，NFNewsInfo中的videos字段会给出视频源信息。
 
 视频源数据模型NFNewsVideo字段说明如下：
-名称 | 类型 | 描述
----|---|---
-cover | NSString | 视频封面图
-largeCover | NSString | 视频封面大图
-playsize | NSInteger | 播放类型，0：表示4：3宽高比，1：表示16：9宽高比
-duration | NSInteger | 视频时长，单位为秒
-mp4SdUrl | NSString | mp4格式视频链接，标清
-mp4HdUrl | NSString | mp4格式视频链接，高清
-m3u8SdUrl | NSString | m3u8格式视频链接，标清
-m3u8HdUrl | NSString | m3u8格式视频链接，高清
-sdUrl | NSString | flv格式视频链接，标清
-hdUrl | NSString | flv格式视频链接，高清
-shdUrl | NSString | flv格式视频链接，shd
+| 名称         | 类型        | 描述                          |
+| ---------- | --------- | --------------------------- |
+| cover      | NSString  | 视频封面图                       |
+| largeCover | NSString  | 视频封面大图                      |
+| playsize   | NSInteger | 播放类型，0：表示4：3宽高比，1：表示16：9宽高比 |
+| duration   | NSInteger | 视频时长，单位为秒                   |
+| mp4SdUrl   | NSString  | mp4格式视频链接，标清                |
+| mp4HdUrl   | NSString  | mp4格式视频链接，高清                |
+| m3u8SdUrl  | NSString  | m3u8格式视频链接，标清               |
+| m3u8HdUrl  | NSString  | m3u8格式视频链接，高清               |
+| sdUrl      | NSString  | flv格式视频链接，标清                |
+| hdUrl      | NSString  | flv格式视频链接，高清                |
+| shdUrl     | NSString  | flv格式视频链接，shd               |
 
 App开发人员可根据该视频源信息完成视频的下载、播放等交互逻辑。
 
@@ -585,20 +585,20 @@ App开发人员可根据该视频源信息完成视频的下载、播放等交�
 
 - 单条广告数据模型：NFAdInfo
 
-名称 | 类型 | 描述
----|---|---
-mediumId | NSString | 应用ID
-producer | NSString | 广告来源
-adPlacementId | NSString | 广告位
-ip | NSString | 公网ip（inmobi类型广告需要）
-data | GDTNativeAdData | 原生广告数据
-exposureURLArray | NSArray | InMoBi广告曝光url
-clickURLArray | NSArray | InMoBi广告点击url
-isApp | BOOL | InMoBi广告是否是App
-landingURL | NSString | InMoBi广告落地页
-title | NSString | 广告标题
-imgType | NSInteger | 缩略图模式，3：三图模式， 2：大图模式，1：缩略图模式，0：无图
-imageUrl | NSString | 广告图片URL
+| 名称               | 类型              | 描述                                |
+| ---------------- | --------------- | --------------------------------- |
+| mediumId         | NSString        | 应用ID                              |
+| producer         | NSString        | 广告来源                              |
+| adPlacementId    | NSString        | 广告位                               |
+| ip               | NSString        | 公网ip（inmobi类型广告需要）                |
+| data             | GDTNativeAdData | 原生广告数据                            |
+| exposureURLArray | NSArray         | InMoBi广告曝光url                     |
+| clickURLArray    | NSArray         | InMoBi广告点击url                     |
+| isApp            | BOOL            | InMoBi广告是否是App                    |
+| landingURL       | NSString        | InMoBi广告落地页                       |
+| title            | NSString        | 广告标题                              |
+| imgType          | NSInteger       | 缩略图模式，3：三图模式， 2：大图模式，1：缩略图模式，0：无图 |
+| imageUrl         | NSString        | 广告图片URL                           |
 
 
 广告视图的渲染由App开发人员完成。我们的SDK封装了广告点击后的落地页，为了确保广告准确计费，需要App开发人员自行调用广告曝光和广告点击接口，在调用广告点击接口之前，一定要先调用广告曝光接口。
@@ -717,20 +717,20 @@ NFNewsInfo数据模型只给出了文章类新闻的摘要信息，若要获取�
 
 新闻详情NFNewsDetail字段说明：
 
-名称 | 类型 | 描述
----|---|---
-infoId| NSString| 新闻ID
-infoType| NSString| 新闻类型
-category| NSString| 新闻类目
-title | NSString | 新闻标题
-publishTime | NSString | 发布时间
-source | NSString | 新闻来源
-sourceLink | NSString | 原文地址
-content | NSString | 新闻正文
-tag | NSString | 标签
-imgs | NSArray (NFNewsDetailImage) | 新闻缩略图
-videos | NSArray (NFNewsVideo) | 视频源信息,只有在视频情况下才会返回该字段
-ad | NFAdInfo | 广告信息
+| 名称          | 类型                          | 描述                    |
+| ----------- | --------------------------- | --------------------- |
+| infoId      | NSString                    | 新闻ID                  |
+| infoType    | NSString                    | 新闻类型                  |
+| category    | NSString                    | 新闻类目                  |
+| title       | NSString                    | 新闻标题                  |
+| publishTime | NSString                    | 发布时间                  |
+| source      | NSString                    | 新闻来源                  |
+| sourceLink  | NSString                    | 原文地址                  |
+| content     | NSString                    | 新闻正文                  |
+| tag         | NSString                    | 标签                    |
+| imgs        | NSArray (NFNewsDetailImage) | 新闻缩略图                 |
+| videos      | NSArray (NFNewsVideo)       | 视频源信息,只有在视频情况下才会返回该字段 |
+| ad          | NFAdInfo                    | 广告信息                  |
 
 从模型字段描述可知，当NFNewsDetail.infoType为article时，文章类新闻正文由content字段给出，为支持图片异步加载，content中img标签被替换成了${{index}}$，index从0开始。正文中图片链接存于imgs字段。具体说明请参考网易有料Api Server文档。
 
@@ -745,21 +745,21 @@ NFNewsInfo数据模型只给出了图集类新闻的缩略图信息，若要获�
 
 新闻详情NFNewsDetail部分字段说明：
 
-名称 | 类型 | 描述
----|---|---
-infoId| NSString| 新闻ID
-infoType| NSString| 新闻类型
-imgs | NSArray (NFNewsDetailImage) | 图片列表
+| 名称       | 类型                          | 描述   |
+| -------- | --------------------------- | ---- |
+| infoId   | NSString                    | 新闻ID |
+| infoType | NSString                    | 新闻类型 |
+| imgs     | NSArray (NFNewsDetailImage) | 图片列表 |
 
 单个图片数据模型NFNewsDetailImage字段说明：
 
-名称 | 类型 | 描述
----|---|---
-url | NSString | 缩略图url
-height | NSInteger | 缩略图高度
-width | NSInteger | 缩略图宽度
-pictype | NSString | 新闻图片类型
-note | NSString | 图片描述，图集该字段才有值
+| 名称      | 类型        | 描述            |
+| ------- | --------- | ------------- |
+| url     | NSString  | 缩略图url        |
+| height  | NSInteger | 缩略图高度         |
+| width   | NSInteger | 缩略图宽度         |
+| pictype | NSString  | 新闻图片类型        |
+| note    | NSString  | 图片描述，图集该字段才有值 |
 
 App开发人员需要根据图片列表自行实现图集展示页。
 
@@ -1088,7 +1088,7 @@ float cacheSize = [[NewsFeedsSDK sharedInstance] cacheSize];
 ```
 
 - 示例
-- 
+- ​
 ```objc
 [[NFTracker sharedTracker] trackBrowseBegin:self.news];
 ```
@@ -1100,7 +1100,7 @@ float cacheSize = [[NewsFeedsSDK sharedInstance] cacheSize];
 当文章或图集浏览结束，视频播放暂停或结束时，建议调用该接口进行浏览行为上报。用户可以自主统计浏览时长和浏览进度一并上报。
 
 - 定义
-- 
+- ​
 ```objc
 /**
  *  @method
@@ -1117,7 +1117,7 @@ float cacheSize = [[NewsFeedsSDK sharedInstance] cacheSize];
 - (void)trackBrowseEnd:(NFNewsInfo *)newsInfo progress:(double)progress;
 ```
 - 示例
-- 
+- ​
 ```objc
 [[NFTracker sharedTracker] trackBrowseEnd:self.newsInfo progress:progress];
 ```
@@ -1146,7 +1146,7 @@ double progress = (double)browseIndex / (double)imageCount;
 注意： 两个一定配合使用
 
 - 视频浏览行为统计
- 
+
 监听视频播放各个过程。开始视频播放时，调用trackBrowseBegin记录视频开始。当视频暂停或播放结束时，调用trackBrowseEnd自动计算时长，并上报视频浏览事件。示例代码片段如下：
 
 ```objc
@@ -1285,124 +1285,160 @@ double progress = [self currentPlaybackTime] / [self playerItemDuration];
 ```
 
 其中`feedbackArray`为反馈的原因。
----
+
+
+
+### 报错
+
+v1.5.0新增报错接口，定义：
+
+```objective-c
+/**
+ * @method
+ *
+ * @abstract
+ * 举报当前文章存在的问题
+ *
+ * @param newsInfo   当前新闻信息
+ * @param type       举报的问题类型,
+ *                   类型分为
+ *                   1:广告
+ *                   2:低俗色情
+ *                   3:反动不良
+ *                   4:老旧重复内容
+ *                   5:标题党
+ *                   6:内容排版有误
+ *                   7:疑似抄袭
+ *                   8:谣言
+ *                   9:其他
+ * @param reason     举报的原因，如果类型为其他时需要填写reason
+ * @param block      请求回调
+ */
+- (void)accuseNews:(NFNewsInfo *)newsInfo
+          withType:(NSInteger)type
+            reason:(NSString *)reason
+             block:(void(^)(NSError *error))block;
+```
+
+
+
 
 ## 附录
 ### 数据模型
 
 - 频道列表：NFChannels
 
-名称 | 类型 | 描述
----|---|---
-channels| NSArray(NFChannelInfo)| 频道列表
+| 名称       | 类型                     | 描述   |
+| -------- | ---------------------- | ---- |
+| channels | NSArray(NFChannelInfo) | 频道列表 |
 
 - 单个频道：NFChannelInfo
 
-名称 | 类型 | 示例 | 描述
----|---|---|---
-channelId| NSString| | 频道ID
-channelName | NSString ||频道名称
-order | NSInteger | 1 | 频道显示的顺序
-channelType | NSInteger | |频道类型，0：按类别聚合   1：按话题聚合   2：按自定义来源聚合    3：地域频道   4：自营频道
+| 名称          | 类型        | 示例   | 描述                                       |
+| ----------- | --------- | ---- | ---------------------------------------- |
+| channelId   | NSString  |      | 频道ID                                     |
+| channelName | NSString  |      | 频道名称                                     |
+| order       | NSInteger | 1    | 频道显示的顺序                                  |
+| channelType | NSInteger |      | 频道类型，0：按类别聚合   1：按话题聚合   2：按自定义来源聚合    3：地域频道   4：自营频道 |
 
 - 新闻：NFNews
 
-名称 | 类型 | 描述
----|---|---|---
-infos| NSArray(NFNewsInfo)| 普通新闻列表
-banners| NSArray(NFNewsInfo)| 轮播列表
-tops| NSArray(NFNewsInfo)| 头条列表
+| 名称      | 类型                  | 描述     |
+| ------- | ------------------- | ------ |
+| infos   | NSArray(NFNewsInfo) | 普通新闻列表 |
+| banners | NSArray(NFNewsInfo) | 轮播列表   |
+| tops    | NSArray(NFNewsInfo) | 头条列表   |
 
 其中，NFNewsInfo为
 
-名称 | 类型 | 描述
----|---|---
-producer | NSString | 新闻提供者
-recId | NSString | 单次推荐唯一标示
-algInfo| NSString| 推荐策略及权重信息
-channelId | NSString | 频道ID
-infoId| NSString| 新闻ID
-infoType| NSString| 新闻类型
-title | NSString | 新闻标题
-summary | NSString | 新闻简介
-source | NSString | 新闻来源
-updateTime | NSString | 新闻更新时间
-publishTime | NSString | 发布时间
-hasVideo | BOOL | 文章是否包含视频
-imgType | NSInteger | 缩略图模式，3：三图模式， 2：大图模式，1：缩略图模式，0：无图
-num | NSInteger | 图集中图片数量,只有在图集情况下才会返回该字段
-thumbnails | NSArray (NFNewsImage) | 新闻缩略图
-tripleImgs | NSArray (NFNewsImage) | 封面图三图
-videos | NSArray (NFNewsVideo) | 视频源信息,只有在视频情况下才会返回该字段
-ad | NFAdInfo | 广告信息
+| 名称          | 类型                    | 描述                                |
+| ----------- | --------------------- | --------------------------------- |
+| producer    | NSString              | 新闻提供者                             |
+| recId       | NSString              | 单次推荐唯一标示                          |
+| algInfo     | NSString              | 推荐策略及权重信息                         |
+| channelId   | NSString              | 频道ID                              |
+| infoId      | NSString              | 新闻ID                              |
+| infoType    | NSString              | 新闻类型                              |
+| title       | NSString              | 新闻标题                              |
+| summary     | NSString              | 新闻简介                              |
+| source      | NSString              | 新闻来源                              |
+| updateTime  | NSString              | 新闻更新时间                            |
+| publishTime | NSString              | 发布时间                              |
+| hasVideo    | BOOL                  | 文章是否包含视频                          |
+| imgType     | NSInteger             | 缩略图模式，3：三图模式， 2：大图模式，1：缩略图模式，0：无图 |
+| num         | NSInteger             | 图集中图片数量,只有在图集情况下才会返回该字段           |
+| thumbnails  | NSArray (NFNewsImage) | 新闻缩略图                             |
+| tripleImgs  | NSArray (NFNewsImage) | 封面图三图                             |
+| videos      | NSArray (NFNewsVideo) | 视频源信息,只有在视频情况下才会返回该字段             |
+| ad          | NFAdInfo              | 广告信息                              |
 
 其中，缩略图模型：NFNewsImage
 
-名称 | 类型 | 描述
----|---|---
-url | NSString | 缩略图url
-height | NSInteger | 缩略图高度
-width | NSInteger | 缩略图宽度
+| 名称     | 类型        | 描述     |
+| ------ | --------- | ------ |
+| url    | NSString  | 缩略图url |
+| height | NSInteger | 缩略图高度  |
+| width  | NSInteger | 缩略图宽度  |
 
 视频模型：NFNewsVideo
 
-名称 | 类型 | 描述
----|---|---
-cover | NSString | 视频封面图
-largeCover | NSString | 视频封面大图
-playsize | NSInteger | 播放类型，0：表示4：3宽高比，1：表示16：9宽高比
-duration | NSInteger | 视频时长，单位为秒
-mp4SdUrl | NSString | mp4格式视频链接，标清
-mp4HdUrl | NSString | mp4格式视频链接，高清
-m3u8SdUrl | NSString | m3u8格式视频链接，标清
-m3u8HdUrl | NSString | m3u8格式视频链接，高清
-sdUrl | NSString | flv格式视频链接，标清
-hdUrl | NSString | flv格式视频链接，高清
-shdUrl | NSString | flv格式视频链接，shd
+| 名称         | 类型        | 描述                          |
+| ---------- | --------- | --------------------------- |
+| cover      | NSString  | 视频封面图                       |
+| largeCover | NSString  | 视频封面大图                      |
+| playsize   | NSInteger | 播放类型，0：表示4：3宽高比，1：表示16：9宽高比 |
+| duration   | NSInteger | 视频时长，单位为秒                   |
+| mp4SdUrl   | NSString  | mp4格式视频链接，标清                |
+| mp4HdUrl   | NSString  | mp4格式视频链接，高清                |
+| m3u8SdUrl  | NSString  | m3u8格式视频链接，标清               |
+| m3u8HdUrl  | NSString  | m3u8格式视频链接，高清               |
+| sdUrl      | NSString  | flv格式视频链接，标清                |
+| hdUrl      | NSString  | flv格式视频链接，高清                |
+| shdUrl     | NSString  | flv格式视频链接，shd               |
 
 广告模型：NFAdInfo
 
-名称 | 类型 | 描述
----|---|---
-mediumId | NSString | 应用ID
-producer | NSString | 广告来源
-adPlacementId | NSString | 广告位
-ip | NSString | 公网ip（inmobi类型广告需要）
-data | GDTNativeAdData | 原生广告数据
-exposureURLArray | NSArray | InMoBi广告曝光url
-clickURLArray | NSArray | InMoBi广告点击url
-isApp | BOOL | InMoBi广告是否是App
-landingURL | NSString | InMoBi广告落地页
-title | NSString | 广告标题
-imgType | NSInteger | 缩略图模式，3：三图模式， 2：大图模式，1：缩略图模式，0：无图
-imageUrl | NSString | 广告图片URL
+| 名称               | 类型              | 描述                                |
+| ---------------- | --------------- | --------------------------------- |
+| mediumId         | NSString        | 应用ID                              |
+| producer         | NSString        | 广告来源                              |
+| adPlacementId    | NSString        | 广告位                               |
+| ip               | NSString        | 公网ip（inmobi类型广告需要）                |
+| data             | GDTNativeAdData | 原生广告数据                            |
+| exposureURLArray | NSArray         | InMoBi广告曝光url                     |
+| clickURLArray    | NSArray         | InMoBi广告点击url                     |
+| isApp            | BOOL            | InMoBi广告是否是App                    |
+| landingURL       | NSString        | InMoBi广告落地页                       |
+| title            | NSString        | 广告标题                              |
+| imgType          | NSInteger       | 缩略图模式，3：三图模式， 2：大图模式，1：缩略图模式，0：无图 |
+| imageUrl         | NSString        | 广告图片URL                           |
 
 - 新闻详情：NFNewsDetail
 
-名称 | 类型 | 描述
----|---|---
-infoId| NSString| 新闻ID
-infoType| NSString| 新闻类型
-category| NSString| 新闻类目
-title | NSString | 新闻标题
-publishTime | NSString | 发布时间
-updateTime | NSString | 新闻更新时间
-producer | NSString | 新闻提供者
-summary | NSString | 新闻简介
-source | NSString | 新闻来源
-sourceLink | NSString | 原文地址
-content | NSString | 新闻正文
-tag | NSString | 标签
-imgs | NSArray (NFNewsDetailImage) | 新闻缩略图
-videos | NSArray (NFNewsVideo) | 视频源信息,只有在视频情况下才会返回该字段
-ad | NFAdInfo | 广告信息
+| 名称          | 类型                          | 描述                    |
+| ----------- | --------------------------- | --------------------- |
+| infoId      | NSString                    | 新闻ID                  |
+| infoType    | NSString                    | 新闻类型                  |
+| category    | NSString                    | 新闻类目                  |
+| title       | NSString                    | 新闻标题                  |
+| publishTime | NSString                    | 发布时间                  |
+| updateTime  | NSString                    | 新闻更新时间                |
+| producer    | NSString                    | 新闻提供者                 |
+| summary     | NSString                    | 新闻简介                  |
+| source      | NSString                    | 新闻来源                  |
+| sourceLink  | NSString                    | 原文地址                  |
+| content     | NSString                    | 新闻正文                  |
+| tag         | NSString                    | 标签                    |
+| imgs        | NSArray (NFNewsDetailImage) | 新闻缩略图                 |
+| videos      | NSArray (NFNewsVideo)       | 视频源信息,只有在视频情况下才会返回该字段 |
+| ad          | NFAdInfo                    | 广告信息                  |
 
 其中，图片模型：NFNewsDetailImage
 
-名称 | 类型 | 描述
----|---|---
-url | NSString | 缩略图url
-height | NSInteger | 缩略图高度
-width | NSInteger | 缩略图宽度
-pictype | NSString | 新闻图片类型
-note | NSString | 图片描述，图集该字段才有值
+| 名称      | 类型        | 描述            |
+| ------- | --------- | ------------- |
+| url     | NSString  | 缩略图url        |
+| height  | NSInteger | 缩略图高度         |
+| width   | NSInteger | 缩略图宽度         |
+| pictype | NSString  | 新闻图片类型        |
+| note    | NSString  | 图片描述，图集该字段才有值 |

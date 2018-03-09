@@ -281,6 +281,7 @@ error为nil，channelList为网络返回数据，回调中channelList的类型�
 | channelName | NSString  |      | 频道名称                                     |
 | order       | NSInteger | 1    | 频道显示的顺序                                  |
 | channelType | NSInteger |      | 频道类型，0：按类别聚合   1：按话题聚合   2：按自定义来源聚合    3：地域频道   4：自营频道 |
+| channelTag  | NSString  |      | 频道Tag，tag是获取feeds流的标识符，取代channelId       |
 
 b.网络请求失败
 
@@ -862,12 +863,12 @@ App开发人员需要根据图片列表自行实现图集展示页。
  *  @abstract
  *  删除过期的新闻
  *
- *  @param channelId  待删除的频道
+ *  @param tagId  待删除的频道，请调用[NFChannelInfo tagId]
  *
  *  @discussion
  *  提供删除过期缓存的调用接口
  */
-- (void)deleteExpireCachedNews:(NSString *)channelId;
+- (void)deleteExpireCachedNews:(NSString *)tagId;
 ```
 
 - 示例
@@ -1337,6 +1338,7 @@ v1.5.0新增报错接口，定义：
 | 名称          | 类型        | 示例   | 描述                                       |
 | ----------- | --------- | ---- | ---------------------------------------- |
 | channelId   | NSString  |      | 频道ID                                     |
+| channelTag  | NSString  |      | 频道Tag，tag是获取feeds流的标识符，取代channelId       |
 | channelName | NSString  |      | 频道名称                                     |
 | order       | NSInteger | 1    | 频道显示的顺序                                  |
 | channelType | NSInteger |      | 频道类型，0：按类别聚合   1：按话题聚合   2：按自定义来源聚合    3：地域频道   4：自营频道 |
